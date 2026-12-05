@@ -47,4 +47,4 @@ O projeto foi construído utilizando as tecnologias modernas recomendadas para o
 * **`data/util`:** Regras de negócio para cálculo de disponibilidade de horários (`HorarioUtils`).
 * **`viewmodel`:** Gerenciamento de estado da interface via `StateFlow` (`BarbeariaViewModel` e `BarbeariaUiState`).
 * **`ui/screens` & `ui/navigation`:** Telas declarativas em Compose (`LoginScreen`, `CadastroScreen`, `HomeScreen`, `AgendamentosScreen`, `NovoAgendamentoScreen`, `ProdutosScreen`) e barra de navegação inferior (`BarraNavegacao`).
-```[cite: 1, 3, 4, 12]
+
