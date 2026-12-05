@@ -107,6 +107,7 @@ class BarbeariaViewModel : ViewModel() {
                     it.barbeiroId == barbeiro.id && it.data == data
                 }
                 val disponiveis = HorarioUtils.calcularHorariosDisponiveis(
+                    dataSelecionada = data,
                     agendamentosDoDia = agendamentosDoBarbeiroNoDia,
                     slotsNecessarios = servico.slotsNecessarios,
                     ignorarAgendamentoId = _uiState.value.agendamentoEmEdicao?.id
@@ -115,7 +116,7 @@ class BarbeariaViewModel : ViewModel() {
                 if (!disponiveis.contains(horario)) {
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,
-                        erro = "Este horário acabou de ser ocupado! Escolha outro."
+                        erro = "Horário indisponível ou já expirado! Escolha outro."
                     )
                     return@launch
                 }

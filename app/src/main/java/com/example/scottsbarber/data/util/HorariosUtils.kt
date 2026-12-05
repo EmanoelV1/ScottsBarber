@@ -1,6 +1,9 @@
 package com.example.scottsbarber.data.util
 
 import com.example.scottsbarber.data.model.Agendamento
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
 
 object HorarioUtils {
     val TODOS_SLOTS = listOf(
@@ -11,10 +14,26 @@ object HorarioUtils {
     )
 
     fun calcularHorariosDisponiveis(
+        dataSelecionada: String,
         agendamentosDoDia: List<Agendamento>,
         slotsNecessarios: Int,
         ignorarAgendamentoId: String? = null
     ): List<String> {
+        val hoje = LocalDate.now()
+        val dataEscolhida = try {
+            LocalDate.parse(dataSelecionada)
+        } catch (e: Exception) {
+            return emptyList()
+        }
+
+        if (dataEscolhida.isBefore(hoje)) {
+            return emptyList()
+        }
+
+        val ehHoje = dataEscolhida.isEqual(hoje)
+        val agora = LocalTime.now()
+        val formatter = DateTimeFormatter.ofPattern("HH:mm")
+
         val slotsOcupados = mutableSetOf<String>()
 
         agendamentosDoDia
@@ -30,7 +49,12 @@ object HorarioUtils {
             }
 
         return TODOS_SLOTS.filterIndexed { index, slot ->
-            if (slotsNecessarios == 1) {
+            val horaSlot = LocalTime.parse(slot, formatter)
+            val horarioJaPassou = ehHoje && !horaSlot.isAfter(agora)
+
+            if (horarioJaPassou) {
+                false
+            } else if (slotsNecessarios == 1) {
                 !slotsOcupados.contains(slot)
             } else {
                 val proximoIndex = index + 1
@@ -38,6 +62,15 @@ object HorarioUtils {
                         !slotsOcupados.contains(slot) &&
                         !slotsOcupados.contains(TODOS_SLOTS[proximoIndex])
             }
+        }
+    }
+
+    fun formatarDataBr(dataIso: String): String {
+        return try {
+            val date = LocalDate.parse(dataIso)
+            date.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+        } catch (e: Exception) {
+            dataIso
         }
     }
 }
